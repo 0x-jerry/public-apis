@@ -9,7 +9,6 @@ import (
 	"public-apis/internal/auth"
 	"public-apis/internal/config"
 	"public-apis/internal/handler/html2md"
-	"public-apis/internal/handler/img2ascii"
 	"public-apis/internal/handler/index"
 	"public-apis/internal/handler/mcp"
 	"public-apis/internal/handler/proxy"
@@ -28,7 +27,6 @@ func New(cfg *config.Config) http.Handler {
 
 	r.Mount("/qr", qr.New())
 	r.Mount("/html", html2md.New(cfg))
-	r.Mount("/img-to-ascii", img2ascii.New())
 	r.Mount("/proxy", proxy.New(cfg))
 	r.Mount("/mcp", mcp.New(cfg))
 

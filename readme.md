@@ -84,17 +84,6 @@ Fetches a URL using a headless browser (via rod), strips CSS/JS, and converts th
 
 ---
 
-### Image to ASCII
-
-#### Convert Image to ASCII Art
-```
-GET /img-to-ascii/convert?url=<url>&maxSize=<maxSize>
-```
-
-Fetches a remote image and converts it to ASCII art.
-
----
-
 ### URL Proxy
 
 #### Fetch a URL
@@ -125,9 +114,7 @@ The MCP endpoint is available at `http://localhost:3000/mcp/sse`.
 #### Tools
 
 - **html-to-markdown** — Fetch URL and convert to Markdown
-- **img-to-ascii** — Convert remote image to ASCII art
 - **search** — Search the web using Bing or DuckDuckGo
-- **ocr** — Extract text from documents using PaddleOCR
 
 ---
 
