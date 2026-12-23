@@ -1,6 +1,10 @@
 package fetch
 
 import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+
 	"github.com/enetx/g"
 	"github.com/enetx/surf"
 )
@@ -40,4 +44,21 @@ func Fetch(rawURL string, accept string) (*FetchResult, error) {
 		ContentType: contentType,
 		StatusCode:  statusCode,
 	}, nil
+}
+
+func FetchJSON[T any](rawURL string) (T, error) {
+	var result T
+
+	res, err := Fetch(rawURL, "application/json")
+	if err != nil {
+		return result, err
+	}
+	if res.StatusCode >= http.StatusBadRequest {
+		return result, fmt.Errorf("unexpected status %d from %s", res.StatusCode, rawURL)
+	}
+	if err := json.Unmarshal([]byte(res.Body), &result); err != nil {
+		return result, err
+	}
+
+	return result, nil
 }

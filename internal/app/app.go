@@ -8,7 +8,9 @@ import (
 	"github.com/go-chi/chi/v5"
 	"public-apis/internal/auth"
 	"public-apis/internal/config"
+	"public-apis/internal/handler/hitokoto"
 	"public-apis/internal/handler/html2md"
+	"public-apis/internal/handler/img"
 	"public-apis/internal/handler/index"
 	"public-apis/internal/handler/mcp"
 	"public-apis/internal/handler/proxy"
@@ -29,6 +31,8 @@ func New(cfg *config.Config) http.Handler {
 	r.Mount("/html", html2md.New(cfg))
 	r.Mount("/proxy", proxy.New(cfg))
 	r.Mount("/mcp", mcp.New(cfg))
+	r.Mount("/api/hitokoto", hitokoto.New())
+	r.Mount("/api/img", img.New())
 
 	r.With(auth.Required(cfg)).Mount("/upload", upload.New(cfg))
 

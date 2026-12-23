@@ -105,6 +105,42 @@ Requires the headless browser to be enabled (`BROWSER_WS_ENABLED=true`); otherwi
 
 ---
 
+### Hitokoto
+
+#### Get a random sentence
+```
+GET /api/hitokoto?t=<category>
+```
+
+Returns a random sentence from the [hitokoto sentences bundle](https://github.com/hitokoto-osc/sentences-bundle). Results are cached in memory.
+
+**Query Parameters:**
+
+| Param | Type   | Description                                                        |
+|-------|--------|--------------------------------------------------------------------|
+| `t`   | string | Category `a`–`l`; omitted or invalid picks a random category        |
+
+**Response:** `application/json` — `{"data": {"hitokoto": "...", ...}}`
+
+---
+
+### Random Image
+
+#### Redirect to an image
+```
+GET /api/img?i=<id>
+```
+
+Redirects (`302 Found`) to a deterministic image from the [static image collection](https://github.com/0x-jerry/static) based on `i`.
+
+**Query Parameters:**
+
+| Param | Type   | Description                                |
+|-------|--------|--------------------------------------------|
+| `i`   | string | Identifier used to pick the image          |
+
+---
+
 ### MCP Server
 
 This project exposes an [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server using the SSE transport.
