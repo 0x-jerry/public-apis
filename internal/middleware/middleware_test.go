@@ -9,6 +9,41 @@ import (
 	"testing"
 )
 
+func TestCORS(t *testing.T) {
+	called := false
+	next := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		called = true
+		w.WriteHeader(http.StatusOK)
+	})
+
+	req := httptest.NewRequest(http.MethodOptions, "/x", nil)
+	req.Header.Set("Access-Control-Request-Headers", "Authorization, Content-Type")
+	rec := httptest.NewRecorder()
+	CORS(next).ServeHTTP(rec, req)
+
+	if called {
+		t.Fatal("preflight reached next handler")
+	}
+	if got := rec.Code; got != http.StatusNoContent {
+		t.Fatalf("status = %d, want %d", got, http.StatusNoContent)
+	}
+	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "*" {
+		t.Fatalf("allow-origin = %q, want *", got)
+	}
+	if got := rec.Header().Get("Access-Control-Allow-Headers"); got != "Authorization, Content-Type" {
+		t.Fatalf("allow-headers = %q", got)
+	}
+
+	rec = httptest.NewRecorder()
+	CORS(next).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/x", nil))
+	if !called {
+		t.Fatal("next was not called")
+	}
+	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "*" {
+		t.Fatalf("allow-origin = %q, want *", got)
+	}
+}
+
 func TestLogger(t *testing.T) {
 	cases := []struct {
 		name   string

@@ -23,6 +23,7 @@ func New(cfg *config.Config) http.Handler {
 	r := chi.NewRouter()
 
 	r.Use(middleware.Logger)
+	r.Use(middleware.CORS)
 	r.Use(middleware.TrimTrailingSlash)
 	r.Use(middleware.Recover)
 	r.Use(errorHandler)
